@@ -1,0 +1,24 @@
+services:
+  dbapp:
+    build: ./dbapp
+    image: dbapp_image
+    ports:
+      - "8001:8001"
+    networks:
+      - iris_net
+
+  webapp:
+    build: ./webapp
+    image: webapp_image
+    ports:
+      - "8000:8000"
+    depends_on:
+      - dbapp
+    networks:
+      - iris_net
+    environment:
+      DB_URL: http://dbapp:8001
+
+networks:
+  iris_net:
+    driver: bridge
